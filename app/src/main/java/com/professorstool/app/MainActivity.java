@@ -19,7 +19,7 @@ import android.widget.Toast;
 public class MainActivity extends Activity {
 
     private static final String HOME_URL =
-            "https://professorabdullah.github.io";
+            "https://professorabdullah.github.io/professors-tool/";
 
     private WebView webView;
 
@@ -32,7 +32,6 @@ public class MainActivity extends Activity {
         setContentView(webView);
 
         WebSettings settings = webView.getSettings();
-
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
@@ -57,32 +56,23 @@ public class MainActivity extends Activity {
                         String contentDisposition,
                         String mimeType,
                         long contentLength) {
-
                     try {
                         DownloadManager.Request request =
-                                new DownloadManager.Request(
-                                        Uri.parse(url));
+                                new DownloadManager.Request(Uri.parse(url));
 
                         String fileName = URLUtil.guessFileName(
-                                url,
-                                contentDisposition,
-                                mimeType
-                        );
+                                url, contentDisposition, mimeType);
 
                         request.setTitle(fileName);
                         request.setDescription(
-                                "Downloading with PROFESSOR'S TOOL"
-                        );
+                                "Downloading with PROFESSOR'S TOOL");
 
                         request.setNotificationVisibility(
                                 DownloadManager.Request
-                                .VISIBILITY_VISIBLE_NOTIFY_COMPLETED
-                        );
+                                .VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
 
                         request.setDestinationInExternalPublicDir(
-                                Environment.DIRECTORY_DOWNLOADS,
-                                fileName
-                        );
+                                Environment.DIRECTORY_DOWNLOADS, fileName);
 
                         String cookie =
                                 CookieManager.getInstance().getCookie(url);
@@ -92,9 +82,7 @@ public class MainActivity extends Activity {
                         }
 
                         if (userAgent != null) {
-                            request.addRequestHeader(
-                                    "User-Agent", userAgent
-                            );
+                            request.addRequestHeader("User-Agent", userAgent);
                         }
 
                         request.setAllowedOverMetered(true);
@@ -102,23 +90,18 @@ public class MainActivity extends Activity {
 
                         DownloadManager manager =
                                 (DownloadManager) getSystemService(
-                                        Context.DOWNLOAD_SERVICE
-                                );
+                                        Context.DOWNLOAD_SERVICE);
 
                         manager.enqueue(request);
 
-                        Toast.makeText(
-                                MainActivity.this,
+                        Toast.makeText(thisActivity(),
                                 "Download started",
-                                Toast.LENGTH_SHORT
-                        ).show();
+                                Toast.LENGTH_SHORT).show();
 
                     } catch (Exception e) {
-                        Toast.makeText(
-                                MainActivity.this,
+                        Toast.makeText(MainActivity.this,
                                 "Download failed: " + e.getMessage(),
-                                Toast.LENGTH_LONG
-                        ).show();
+                                Toast.LENGTH_LONG).show();
                     }
                 }
             }
@@ -129,6 +112,10 @@ public class MainActivity extends Activity {
         } else {
             webView.loadUrl(HOME_URL);
         }
+    }
+
+    private Activity thisActivity() {
+        return MainActivity.this;
     }
 
     @Override
@@ -143,7 +130,6 @@ public class MainActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
-
         if (webView != null) {
             webView.saveState(outState);
         }
@@ -155,7 +141,6 @@ public class MainActivity extends Activity {
             webView.destroy();
             webView = null;
         }
-
         super.onDestroy();
     }
 }
